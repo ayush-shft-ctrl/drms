@@ -132,7 +132,7 @@ autoclass_content = "both"
 
 # JSOC email os env
 # see https://github.com/sunpy/sunpy/wiki/Home:-JSOC
-os.environ["JSOC_EMAIL"] = "jsoc@sunpy.org"
+os.environ.setdefault("JSOC_EMAIL", "jsoc-drms@sunpy.org")
 
 # -- Options for sphinx-copybutton ---------------------------------------------
 

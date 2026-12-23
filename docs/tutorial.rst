@@ -202,7 +202,7 @@ Note that :meth:`drms.client.Client.export` performs an ``url_quick`` / ``as-is`
 .. code-block:: python
 
     >>> export_request = client.export('hmi.v_45s[2016.04.01_TAI/1d@6h]{Dopplergram}')  # doctest: +REMOTE_DATA
-    >>> export_request  # doctest: +SKIP
+    >>> export_request  # doctest: +REMOTE_DATA
     <ExportRequest: id=None, status=0>
 
     >>> export_request.data.filename  # doctest: +REMOTE_DATA
@@ -248,32 +248,37 @@ First we have a look at the content of the series, by using :meth:`drms.client.C
 .. code-block:: python
 
     >>> series_info = client.info('hmi.sharp_720s')  # doctest: +REMOTE_DATA
-    >>> series_info.note  # doctest: +SKIP
+    >>> series_info.note  # doctest: +REMOTE_DATA
     'Spaceweather HMI Active Region Patch (SHARP): CCD coordinates'
-    >>> series_info.primekeys  # doctest: +SKIP
+    >>> series_info.primekeys  # doctest: +REMOTE_DATA
     ['HARPNUM', 'T_REC']
 
 This series contains a total of 31 different data segments:
 
 .. code-block:: python
 
-    >>> len(series_info.segments)  # doctest: +SKIP
+    >>> len(series_info.segments)  # doctest: +REMOTE_DATA
     31
-    >>> series_info.segments.index.values  # doctest: +SKIP
-    array(['magnetogram', 'bitmap', 'Dopplergram', 'continuum', 'inclination',
-           'azimuth', 'field', 'vlos_mag', 'dop_width', 'eta_0', 'damping',
-           'src_continuum', 'src_grad', 'alpha_mag', 'chisq', 'conv_flag',
-           'info_map', 'confid_map', 'inclination_err', 'azimuth_err',
-           'field_err', 'vlos_err', 'alpha_err', 'field_inclination_err',
-           'field_az_err', 'inclin_azimuth_err', 'field_alpha_err',
-           'inclination_alpha_err', 'azimuth_alpha_err', 'disambig',
-           'conf_disambig'], dtype=object)
+    >>> series_info.segments.index.values  # doctest: +REMOTE_DATA
+    <StringArray>
+    [          'magnetogram',                'bitmap',           'Dopplergram',
+                 'continuum',           'inclination',               'azimuth',
+                     'field',              'vlos_mag',             'dop_width',
+                     'eta_0',               'damping',         'src_continuum',
+                  'src_grad',             'alpha_mag',                 'chisq',
+                 'conv_flag',              'info_map',            'confid_map',
+           'inclination_err',           'azimuth_err',             'field_err',
+                  'vlos_err',             'alpha_err', 'field_inclination_err',
+              'field_az_err',    'inclin_azimuth_err',       'field_alpha_err',
+     'inclination_alpha_err',     'azimuth_alpha_err',              'disambig',
+             'conf_disambig']
+    Length: 31, dtype: str
 
 Here, we are only interested in magnetograms and continuum intensity maps:
 
 .. code-block:: python
 
-    >>> series_info.segments.loc[['continuum', 'magnetogram']]  # doctest: +SKIP
+    >>> series_info.segments.loc[['continuum', 'magnetogram']]  # doctest: +REMOTE_DATA
                 type  units protocol     dims                 note
     name
     continuum    int   DN/s     fits  VARxVAR  continuum intensity
@@ -292,17 +297,17 @@ In order to obtain FITS files that include keyword data in their headers, we the
 .. code-block:: python
 
     >>> export_request = client.export(query_string, method='url', protocol='fits')  # doctest: +REMOTE_DATA
-    >>> export_request  # doctest: +SKIP
+    >>> export_request  # doctest: +REMOTE_DATA
     <ExportRequest: id=JSOC_..., status=2>
 
 We now need to wait for the server to prepare the requested files:
 
 .. code-block:: python
 
-    >>> export_request.wait()  # doctest: +SKIP
+    >>> export_request.wait()  # doctest: +REMOTE_DATA
     True
 
-    >>> export_request.status  # doctest: +SKIP
+    >>> export_request.status  # doctest: +REMOTE_DATA
     0
 
 Note that calling :meth:`drms.client.ExportRequest.wait` is optional.
@@ -313,7 +318,7 @@ You can use the :attr:`drms.client.ExportRequest.request_url` attribute to obtai
 
 .. code-block:: python
 
-    >>> export_request.request_url  # doctest: +SKIP
+    >>> export_request.request_url  # doctest: +REMOTE_DATA
     'http://jsoc.stanford.edu/.../S00000'
 
 Note that this location is only temporary and that all files will be deleted after a couple of days.
@@ -322,7 +327,7 @@ Downloading the data works exactly like in the previous example, by using :meth:
 
 .. code-block:: python
 
-    >>> export_request.download(out_dir)  # doctest: +SKIP
+    >>> export_request.download(out_dir)  # doctest: +REMOTE_DATA
                                                   record                                                url                          download
     0  warning=No FITS files were exported. The reque...  http://jsoc.stanford.edu/...  /...
 
